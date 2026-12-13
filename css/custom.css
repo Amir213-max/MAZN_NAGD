@@ -516,7 +516,7 @@ header.main-header .header-sticky.active{
 }
 
 .navbar-brand img{
-	height: 56px;
+	height: 68px;
 	width: auto;
 	border-radius: 0;
 	object-fit: contain;
@@ -781,7 +781,7 @@ header.main-header .header-sticky.active{
 
 .hero{
 	position: relative;
-	background: url('../images/hero-bg.jpg');
+	background: url('../images/content/muzn-02-7e77d3e9a1a4.jpg');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -899,16 +899,20 @@ header.main-header .header-sticky.active{
 
 .satisfy-client-images{
 	display: inline-flex;
-	margin-right: 20px;
+	align-items: center;
+	gap: 12px;
+	margin-inline-end: 20px;
 }
 
 .satisfy-client-img{
-	width: 60px;
-	height: 60px;
-	border: 1px solid var(--white-color);
+	width: 58px;
+	height: 58px;
+	border: 1px solid rgba(255,255,255,0.7);
     border-radius: 50%;
     overflow: hidden;
-    margin-left: -20px;
+    margin: 0;
+	flex-shrink: 0;
+	background: var(--white-color);
 }
 
 .satisfy-client-img:first-child{
@@ -917,10 +921,16 @@ header.main-header .header-sticky.active{
 
 .satisfy-client-img figure{
 	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
 }
 
 .satisfy-client-img img{
     width: 100%;
+	height: 100%;
+	object-fit: contain;
+	padding: 6px;
 	border-radius: 50%;
 }
 
@@ -1947,7 +1957,7 @@ header.main-header .header-sticky.active{
 }
 
 .footer-logo img{
-	height: 88px;
+	height: 72px;
 	width: auto;
 	border-radius: 0;
 	object-fit: contain;
@@ -2108,7 +2118,7 @@ header.main-header .header-sticky.active{
 
 .page-header{
 	position: relative;
-	background: url('../images/page-header-bg.jpg') no-repeat;
+	background: url('../images/content/muzn-15-9d9d8b157ebc.jpg') no-repeat;
 	background-position: center center;
 	background-size: cover;
 	padding: 180px 0;
@@ -4560,12 +4570,13 @@ header.main-header .header-sticky.active{
 	}
 
 	.satisfy-client-images{
-        margin-right: 10px;
+        margin-inline-end: 10px;
+		gap: 8px;
     }
 
 	.satisfy-client-img{
-		width: 50px;
-		height: 50px;
+		width: 46px;
+		height: 46px;
 	}
 
 	.hero-counter-box{

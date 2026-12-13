@@ -167,7 +167,16 @@
         });
     }
 
-	/* Text Effect Animation */
+	/* Text Effect Animation
+	   Skip character splitting for Arabic — SplitText breaks glyph joining/RTL */
+	var isArabicDoc = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+	var hasArabicText = function(el){
+		return /[\u0600-\u06FF]/.test((el.textContent || ''));
+	};
+
+	if (isArabicDoc) {
+		/* no-op: keep Arabic headings intact (no SplitText) */
+	} else {
 	if ($('.text-anime-style-1').length) {
 		let staggerAmount 	= 0.05,
 			translateXValue = 0,
@@ -175,6 +184,7 @@
 		   animatedTextElements = document.querySelectorAll('.text-anime-style-1');
 		
 		animatedTextElements.forEach((element) => {
+			if (hasArabicText(element)) return;
 			let animationSplitText = new SplitText(element, { type: "chars, words" });
 				gsap.from(animationSplitText.words, {
 				duration: 1,
@@ -195,6 +205,7 @@
 			 animatedTextElements = document.querySelectorAll('.text-anime-style-2');
 		
 		animatedTextElements.forEach((element) => {
+			if (hasArabicText(element)) return;
 			let animationSplitText = new SplitText(element, { type: "chars, words" });
 				gsap.from(animationSplitText.chars, {
 					duration: 1,
@@ -212,6 +223,16 @@
 		let	animatedTextElements = document.querySelectorAll('.text-anime-style-3');
 		
 		 animatedTextElements.forEach((element) => {
+			if (hasArabicText(element)) {
+				gsap.from(element, {
+					duration: 0.8,
+					autoAlpha: 0,
+					y: 24,
+					ease: 'power2.out',
+					scrollTrigger: { trigger: element, start: 'top 90%' },
+				});
+				return;
+			}
 			//Reset if needed
 			if (element.animation) {
 				element.animation.progress(1).kill();
@@ -241,6 +262,7 @@
 			});
 		});		
 	}
+	} /* end non-Arabic SplitText */
 
 	/* Parallaxie js */
 	var $parallaxie = $('.parallaxie');
